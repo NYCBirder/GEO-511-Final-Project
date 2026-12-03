@@ -192,13 +192,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="materials-and-methods" class="level1">
 <h1>Materials and methods</h1>
 <p>For species occurrence data, I plan to use an R package called Spocc. This package can generate species occurrence data from several sources, including eBird, iNaturalist, and GBIF records. Below is an example map of Scarlet Tanager (<em>Piranga olivacea</em>) sightings over the counties of Erie, Genesee, Niagara, Orleans, and Wyoming. Due to sightings being generated in the entire bounding box, I aimed to use a roughly rectangular patch of the state where only a small portion of records would likely need to be filtered out.</p>
-<p>For canopy data, I am using NLCD canopy cover data downloaded from the MRLC NLCD viewer (Link:https://www.mrlc.gov/viewer/). This doesn’t use any R packages due to compatibility issues I encountered, but can normally be downloaded within R using the FedData package. Road data was obtained from the US Census Bureau’s TIGRIS database using the tigris R package and then rasterized. My dataset specifically consists of primary and secondary roads (major roads).</p>
+<p>For canopy data, I am using NLCD canopy cover data downloaded from the MRLC NLCD viewer. This doesn’t use any R packages due to compatibility issues I encountered, but can normally be downloaded within R using the FedData package. Road data was obtained from the US Census Bureau’s TIGRIS database using the tigris R package and then rasterized. My dataset specifically consists of primary and secondary roads (major roads).</p>
 <p>I used the following packages for this project and outlined what each package not within the Tidyverse does below</p>
 <p>Tigris: Allows access to some geographical datasets (counties, townships, roads, etc.)</p>
-<p>CoveR2: Allows R to interpret and display canopy cover Terra and Tidyterra: Help with spatial analysis of rasters</p>
+<p>CoveR2: Allows R to interpret and display canopy cover</p>
+<p>Terra and Tidyterra: Help with spatial analysis of rasters</p>
 <p>Spocc: Grants access to ecology databases</p>
 <p>Dismo and pROC: Allows R to run Species Distribution Model (SDM)</p>
-<p>Plotly: Allows graphs and charts to be interactable</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
@@ -209,8 +209,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dismo)</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(terra)</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyterra)</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pROC)</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plotly)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pROC)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>I then downloaded a canopy raster by going to the U.S Geological Survey’s MLCD site. I created a window targeting 2025 canopy data which covers the desired counties. This was downloaded as a TIFF file, then rasterized into the project. Although this code does not work due to the TIFF file not being in the repository (it is very big), it is fairly easily to create one that covers the five counties and put it into the project folder.</p>
 <div class="cell">
@@ -549,6 +548,10 @@ Number of Fisher Scoring iterations: 4</code></pre>
 <section id="conclusion-and-next-steps" class="level1">
 <h1>Conclusion and Next Steps</h1>
 <p>While canopy cover and the distance from roads are useful predictors in predicting Scarlet Tanager occurrence, more variables should be implemented in order to produce a stronger SDM. These could include things like elevation, land use type, and human population density. Next steps would include modeling these variables and determining if a significantly stronger model can be produced. The process of modeling used here may also be applicable to other bird species native to Western New York.</p>
+</section>
+<section id="conclusion-and-next-steps-1" class="level1">
+<h1>Conclusion and Next Steps</h1>
+<p>Scarlet Tanager photo: https://www.allaboutbirds.org/guide/Scarlet_Tanager/id Canopy Cover Data: https://www.mrlc.gov/viewer/ Roads Data: Tigris Package Scarlet Tanager Data: Spoc Background Information: https://birdsoftheworld.org/bow/species/scatan/cur/introduction</p>
 
 
 </section>
